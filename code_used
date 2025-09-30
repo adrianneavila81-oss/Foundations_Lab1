@@ -1,0 +1,15 @@
+> library(ggplot2)
+> corn_price <-ggplot(data=WASDE,aes(x= year, y=corn_price)) +
++   geom_line(color="purple") +
++   ggtitle("Corn Prices (1973-2019)")+
++   labs(x="Year", y= "Corn Price in USD") 
+> corn_demand <- ggplot(data=WASDE, aes(x=year, y=total_use))+
++   geom_line(color="gold2")+
++   ggtitle("Corn Demand (1973-2019)")+
++   labs(x="Year", y="Use")
+> corn_supply <- ggplot(data=WASDE, aes(x=year, y=total_supply))+
++   geom_line(color="olivedrab")+
++   ggtitle("Corn Supply (1973-2019)")+
++   labs(x="Year", y="Supply")
+> library(gridExtra)
+> corn_visual = grid.arrange(corn_price, corn_demand, corn_supply, nrow=3)
